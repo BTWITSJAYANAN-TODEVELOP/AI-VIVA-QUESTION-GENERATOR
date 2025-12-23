@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generated Viva Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Viva Question Generation Result</h1>
+    <p class="subtitle">
+        Difficulty-wise viva questions and faculty evaluation checklist
+        generated automatically from the uploaded project report.
+    </p>
+
+    <!-- Easy Questions -->
+    <div class="section">
+        <h2>Easy Level Questions (2 Marks Each)</h2>
+        <ul>
+            {% for q in questions.easy %}
+            <li>{{ q }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Medium Questions -->
+    <div class="section">
+        <h2>Medium Level Questions (5 Marks Each)</h2>
+        <ul>
+            {% for q in questions.medium %}
+            <li>{{ q }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Hard Questions -->
+    <div class="section">
+        <h2>Hard Level Questions (10 Marks Each)</h2>
+        <ul>
+            {% for q in questions.hard %}
+            <li>{{ q }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Checklist -->
+    <div class="section">
+        <h2>Faculty Evaluation Checklist</h2>
+        <ul>
+            {% for item in checklist %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Marks -->
+    <div class="section">
+        <h2>Total Viva Marks: {{ total_marks }} / 20</h2>
+    </div>
+
+    <!-- Download Button -->
+    <div class="section" style="text-align: center;">
+        <form action="/download">
+            <button type="submit">Download Viva Questions (PDF)</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        AI-Based Automated Viva Evaluation System | Final Year BE Project
+    </div>
+</div>
+
+</body>
+</html>

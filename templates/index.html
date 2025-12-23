@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Viva Question Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI-Based Viva Question Generator</h1>
+    <p class="subtitle">
+        Automatically generate viva questions and evaluation checklists
+        from student project reports using Artificial Intelligence.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="pdf" accept=".pdf" required>
+        <button type="submit">Generate Viva Questions</button>
+    </form>
+
+    <div class="footer">
+        Final Year BE Project | AI & NLP Based System
+    </div>
+</div>
+
+</body>
+</html>
